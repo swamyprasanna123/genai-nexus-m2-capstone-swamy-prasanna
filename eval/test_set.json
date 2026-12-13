@@ -1,0 +1,146 @@
+
+[
+  {
+    "id": "T01",
+    "question": "What happens if my attendance falls below 70% in a course?",
+    "kind": "document",
+    "answer": "The student is detained in that course and cannot write its end-semester examination. The student must register for the course again when it is next offered.",
+    "must_include": [
+      ["70%"],
+      ["detained"]
+    ],
+    "sources": [
+      {
+        "doc": "circular_AC-07-2026_attendance.pdf",
+        "page": 1
+      }
+    ]
+  },
+  {
+    "id": "T02",
+    "question": "How often is attendance updated on the student portal?",
+    "kind": "document",
+    "answer": "Attendance is updated every Monday.",
+    "must_include": [
+      ["Monday"]
+    ],
+    "sources": [
+      {
+        "doc": "circular_AC-07-2026_attendance.pdf",
+        "page": 1
+      }
+    ]
+  },
+  {
+    "id": "T03",
+    "question": "What documents are required when applying for attendance condonation?",
+    "kind": "document",
+    "answer": "The student must submit an application with a certificate from a registered medical practitioner on medical grounds.",
+    "must_include": [
+      ["medical"],
+      ["registered medical practitioner", "medical certificate"]
+    ],
+    "sources": [
+      {
+        "doc": "circular_AC-07-2026_attendance.pdf",
+        "page": 1
+      }
+    ]
+  },
+  {
+    "id": "T04",
+    "question": "How much is the re-evaluation fee for an answer script?",
+    "kind": "document",
+    "answer": "The re-evaluation fee is Rs 1,000 per course. The application must be submitted online within 7 working days of the results.",
+    "must_include": [
+      ["1000"],
+      ["7 working days"]
+    ],
+    "sources": [
+      {
+        "doc": "circular_EX-03-2026_examinations.pdf",
+        "page": 1
+      }
+    ]
+  },
+  {
+    "id": "T05",
+    "question": "On which dates are the December 2026 end-semester examinations scheduled?",
+    "kind": "document",
+    "answer": "The end-semester examinations are scheduled from 7 December to 19 December 2026.",
+    "must_include": [
+      ["7 December", "7th December"],
+      ["19 December", "19th December"]
+    ],
+    "sources": [
+      {
+        "doc": "circular_EX-03-2026_examinations.pdf",
+        "page": 1
+      }
+    ]
+  },
+  {
+    "id": "T06",
+    "question": "Can attendance for institute sports or placement interviews be counted?",
+    "kind": "document",
+    "answer": "Approved institute events such as sports and placement interviews can be counted as attended, up to 10% of the classes in a course, with prior faculty adviser approval.",
+    "must_include": [
+      ["10%"],
+      ["faculty adviser", "faculty advisor"],
+      ["approved"]
+    ],
+    "sources": [
+      {
+        "doc": "nfit_academic_regulations_r2024.pdf",
+        "page": 1
+      }
+    ]
+  },
+  {
+    "id": "T07",
+    "question": "What is the minimum CGPA required for the B.Tech degree?",
+    "kind": "document",
+    "answer": "A minimum CGPA of 5.00 is required, along with at least 160 credits.",
+    "must_include": [
+      ["5.00"],
+      ["160"]
+    ],
+    "sources": [
+      {
+        "doc": "nfit_academic_regulations_r2024.pdf",
+        "page": 3
+      }
+    ]
+  },
+  {
+    "id": "T08",
+    "question": "How many times can a student receive attendance condonation during the programme?",
+    "kind": "document",
+    "answer": "A student may be granted attendance condonation at most twice during the entire programme.",
+    "must_include": [
+      ["twice", "two times", "2 times"]
+    ],
+    "sources": [
+      {
+        "doc": "nfit_academic_regulations_r2024.pdf",
+        "page": 1
+      }
+    ]
+  },
+  {
+    "id": "T09",
+    "question": "What is the personal mobile number of the Head of the Department?",
+    "kind": "decline",
+    "answer": "I don't know. The provided documents do not contain the personal mobile number of the Head of the Department.",
+    "must_include": [],
+    "sources": []
+  },
+  {
+    "id": "T10",
+    "question": "What is the average placement package offered by the institute?",
+    "kind": "decline",
+    "answer": "I don't know. The provided documents do not contain placement package information.",
+    "must_include": [],
+    "sources": []
+  }
+]
