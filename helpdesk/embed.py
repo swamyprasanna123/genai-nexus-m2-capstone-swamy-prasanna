@@ -33,7 +33,12 @@ def generate_embeddings(chunks):
 def store_embeddings(chunks, embeddings):
     client = chromadb.PersistentClient(path=str(DB_DIR))
 
-    collection = client.get_or_create_collection(
+    try:
+        client.delete_collection(name="campus_documents")
+    except Exception:
+            pass
+
+    collection = client.create_collection(
         name="campus_documents",
         metadata={"hnsw:space": "cosine"}
     )
@@ -44,9 +49,14 @@ def store_embeddings(chunks, embeddings):
         embeddings=embeddings.tolist(),
         metadatas=[
             {
+                "clause": chunk["clause"],
                 "document": chunk["document"],
                 "page": chunk["page"],
-                "section": chunk["section"]
+                "section": chunk["section"],
+                "document_type": chunk["document_type"],
+                "document_date": chunk["document_date"],
+                "effective_date": chunk["effective_date"],
+                "replaces": chunk["replaces"]
             }
             for chunk in chunks
         ]
