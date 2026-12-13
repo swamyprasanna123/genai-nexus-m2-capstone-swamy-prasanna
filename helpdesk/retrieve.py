@@ -44,6 +44,44 @@ def retrieve_chunks(collection, embedding, top_k=3):
     )
     return results
 
+def retrieve_exact_clause(collection, question):
+    match = re.search(
+        r"\bclause\s+(\d+(?:\.\d+)+)\b",
+        question,
+        re.IGNORECASE
+    )
+
+    if not match:
+        return []
+
+    clause_number = match.group(1)
+
+    results = collection.get(
+        where={"clause": clause_number},
+        include=["documents", "metadatas"]
+    )
+
+    exact_chunks = []
+
+    for text, metadata in zip(
+        results["documents"],
+        results["metadatas"]
+    ):
+        exact_chunks.append({
+            "document_type": metadata["document_type"],
+            "document_date": metadata["document_date"],
+            "effective_date": metadata["effective_date"],
+            "replaces": metadata["replaces"],
+            "text": text,
+            "document": metadata["document"],
+            "page": metadata["page"],
+            "section": metadata["section"],
+            "clause": metadata.get("clause", ""),
+            "distance": 0.0
+        })
+
+    return exact_chunks
+
 
 def format_results(results):
     retrieved_chunks = []
@@ -164,6 +202,26 @@ def retrieve(question, top_k=3):
 
     retrieved_chunks = format_results(results)
 
+    exact_chunks = retrieve_exact_clause(
+        collection, question
+    )
+
+    retrieved_chunks = exact_chunks + retrieved_chunks
+
+    # Remove duplicate chunks
+    unique_chunks = {}
+
+    for chunk in retrieved_chunks:
+        key = (
+            chunk["document"],
+            chunk["page"],
+            chunk["clause"],
+            chunk["text"]
+        )
+        unique_chunks[key] = chunk
+
+    retrieved_chunks = list(unique_chunks.values())
+
     retrieved_chunks = rerank_chunks(
         retrieved_chunks, question
     )
@@ -177,7 +235,7 @@ def retrieve(question, top_k=3):
 
 if __name__ == "__main__":
 
-    question = "What happens if a student has less than 70 percent attendance?"
+    question = "What does clause 4.3 of the regulations say?"
 
     results = retrieve(question, top_k=5)
 
