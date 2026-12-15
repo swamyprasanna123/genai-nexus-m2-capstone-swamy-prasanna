@@ -1,6 +1,6 @@
 from helpdesk.pipeline import ask
 
-question = "What is the phone number of the Dean?"
+question = "What is the phone number of the Dean (Academics)?"
 
 result = ask(question)
 

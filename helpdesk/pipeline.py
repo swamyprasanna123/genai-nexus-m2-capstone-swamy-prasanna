@@ -99,6 +99,12 @@ Student Question:
         or answer_lower.startswith("i do not know")
         or answer_lower.startswith("i cannot determine")
         or answer_lower.startswith("i can't determine")
+        or answer_lower.startswith("i am sorry") and (
+            "do not contain" in answer_lower
+            or "does not contain" in answer_lower
+            or "not provided in the documents" in answer_lower
+            or "not available in the documents" in answer_lower
+        )
     )
 
     # Collect unique document sources
