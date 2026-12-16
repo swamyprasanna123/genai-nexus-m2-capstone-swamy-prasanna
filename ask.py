@@ -1,6 +1,6 @@
 from helpdesk.pipeline import ask
 
-question = "What is the phone number of the Dean (Academics)?"
+question = "Will I get attendance condonation if I apply?"
 
 result = ask(question)
 

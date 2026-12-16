@@ -1,0 +1,145 @@
+[
+    {
+        "id": "S01",
+        "answer": "If you submit your withdrawal request in week 3 of classes, you will receive a 50% refund of your tuition fee. Based on the tuition fee of Rs 1,25,000 per semester, the calculated refund amount is Rs 62,500 (50% of Rs 1,25,000). (Citation: nfit_fee_and_refund_policy_2026-27.pdf, Page 1)",
+        "sources": [
+            {
+                "doc": "nfit_fee_and_refund_policy_2026-27.pdf",
+                "page": 1
+            }
+        ],
+        "dont_know": false,
+        "api_error": false
+    },
+    {
+        "id": "S02",
+        "answer": "Based on the revised rules, a student must have at least 80% attendance in each course to be allowed to write the end-semester examination of that course (Document: circular_AC-07-2026_attendance.pdf, Page 1).",
+        "sources": [
+            {
+                "doc": "circular_AC-07-2026_attendance.pdf",
+                "page": 1
+            },
+            {
+                "doc": "nfit_academic_regulations_r2024.pdf",
+                "page": 1
+            }
+        ],
+        "dont_know": false,
+        "api_error": false
+    },
+    {
+        "id": "S03",
+        "answer": "The fee for a photocopy of an answer script is Rs 500 per course (circular_EX-03-2026_examinations.pdf, Page 1).",
+        "sources": [
+            {
+                "doc": "circular_EX-03-2026_examinations.pdf",
+                "page": 1
+            },
+            {
+                "doc": "nfit_fee_and_refund_policy_2026-27.pdf",
+                "page": 1
+            },
+            {
+                "doc": "nfit_academic_regulations_r2024.pdf",
+                "page": 2
+            }
+        ],
+        "dont_know": false,
+        "api_error": false
+    },
+    {
+        "id": "S04",
+        "answer": "To be awarded the B.Tech degree, you must earn at least 160 credits (with a CGPA of at least 5.00).\n\n**Citation:**\n* *nfit_academic_regulations_r2024.pdf*, Page 3 (Clause 11.1)",
+        "sources": [
+            {
+                "doc": "nfit_academic_regulations_r2024.pdf",
+                "page": 3
+            },
+            {
+                "doc": "nfit_academic_regulations_r2024.pdf",
+                "page": 1
+            },
+            {
+                "doc": "nfit_fee_and_refund_policy_2026-27.pdf",
+                "page": 1
+            }
+        ],
+        "dont_know": false,
+        "api_error": false
+    },
+    {
+        "id": "S05",
+        "answer": "According to Clause 4.3 of the regulations, to pass a theory course, a student needs at least 24 out of 60 in the ESE (End-Semester Examination) and at least 50 out of 100 in total. Citation: nfit_academic_regulations_r2024.pdf, Page 1 (Clause 4.3)",
+        "sources": [
+            {
+                "doc": "nfit_academic_regulations_r2024.pdf",
+                "page": 1
+            }
+        ],
+        "dont_know": false,
+        "api_error": false
+    },
+    {
+        "id": "S06",
+        "answer": "The timings for the end-semester examination sessions are: Forenoon (FN) session: 9:30 AM to 12:30 PM. Afternoon (AN) session: 2:00 PM to 5:00 PM. (Citation: circular_EX-03-2026_examinations.pdf, Page 1)",
+        "sources": [
+            {
+                "doc": "circular_EX-03-2026_examinations.pdf",
+                "page": 1
+            }
+        ],
+        "dont_know": false,
+        "api_error": false
+    },
+    {
+        "id": "S07",
+        "answer": "Based on the fee policy, a late fee of Rs 100 per day is charged after the due date (up to a maximum of Rs 3,000). For 12 days, the total late fee is Rs 1,200 (12 days x Rs 100 per day). Citation: nfit_fee_and_refund_policy_2026-27.pdf, Page 1 (Clause 2.2)",
+        "sources": [
+            {
+                "doc": "nfit_fee_and_refund_policy_2026-27.pdf",
+                "page": 1
+            }
+        ],
+        "dont_know": false,
+        "api_error": false
+    },
+    {
+        "id": "S08",
+        "answer": "Based on the regulations, to convert a CGPA to a percentage, the formula used is:\n\n$$\\text{Percentage} = (\\text{CGPA} - 0.5) \\times 10$$\n\nFor a CGPA of 8.2:\n$$\\text{Percentage} = (8.2 - 0.5) \\times 10 = 7.7 \\times 10 = 77\\%$$\n\nA CGPA of 8.2 is equivalent to **77%**.\n\n*(Citation: nfit_academic_regulations_r2024.pdf, Page: 2, Clause: 6.4)*",
+        "sources": [
+            {
+                "doc": "nfit_academic_regulations_r2024.pdf",
+                "page": 3
+            },
+            {
+                "doc": "nfit_academic_regulations_r2024.pdf",
+                "page": 2
+            }
+        ],
+        "dont_know": false,
+        "api_error": false
+    },
+    {
+        "id": "S09",
+        "answer": "I DON'T KNOW: Whether your individual application for condonation will be approved cannot be determined from the documents. However, according to the general policy, a student whose attendance is 70% or more but below 80% may apply on medical grounds. The application must include a certificate from a registered medical practitioner and reach the Head of the Department within 5 working days of returning to classes. The fee is Rs 1,000 per course. A student may be granted condonation at most twice during the entire programme.",
+        "sources": [
+            {
+                "doc": "circular_AC-07-2026_attendance.pdf",
+                "page": 1
+            },
+            {
+                "doc": "nfit_academic_regulations_r2024.pdf",
+                "page": 1
+            }
+        ],
+        "dont_know": true,
+        "api_error": false
+    },
+    {
+        "id": "S10",
+        "answer": "I am sorry, but the provided documents do not contain the phone number for the Dean (Academics). I don't know.",
+        "sources": [],
+        "dont_know": true,
+        "api_error": false
+    }
+]

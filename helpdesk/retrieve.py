@@ -44,6 +44,7 @@ def retrieve_chunks(collection, embedding, top_k=3):
     )
     return results
 
+
 def retrieve_exact_clause(collection, question):
     match = re.search(
         r"\bclause\s+(\d+(?:\.\d+)+)\b",
@@ -107,6 +108,70 @@ def format_results(results):
     return retrieved_chunks
 
 
+def retrieve_tuition_fee_chunk(collection):
+    results = collection.get(
+        where={
+            "$and": [
+                {"document": "nfit_fee_and_refund_policy_2026-27.pdf"},
+                {"section": "1. Fees for each semester (B.Tech)"}
+            ]
+        },
+        include=["documents", "metadatas"]
+    )
+
+    tuition_chunks = []
+
+    for text, metadata in zip(results["documents"], results["metadatas"]):
+        tuition_chunks.append({
+            "document_type": metadata["document_type"],
+            "document_date": metadata["document_date"],
+            "effective_date": metadata["effective_date"],
+            "replaces": metadata["replaces"],
+            "text": text,
+            "document": metadata["document"],
+            "page": metadata["page"],
+            "section": metadata["section"],
+            "clause": metadata.get("clause", ""),
+            "distance": 0.0
+        })
+
+    return tuition_chunks
+
+    results = collection.get(
+        where={
+            "$and": [
+                {
+                    "document":
+                    "nfit_fee_and_refund_policy_2026-27.pdf"
+                },
+                {"clause": "2.1"}
+            ]
+        },
+        include=["documents", "metadatas"]
+    )
+
+    tuition_chunks = []
+
+    for text, metadata in zip(
+        results["documents"],
+        results["metadatas"]
+    ):
+        tuition_chunks.append({
+            "document_type": metadata["document_type"],
+            "document_date": metadata["document_date"],
+            "effective_date": metadata["effective_date"],
+            "replaces": metadata["replaces"],
+            "text": text,
+            "document": metadata["document"],
+            "page": metadata["page"],
+            "section": metadata["section"],
+            "clause": metadata.get("clause", ""),
+            "distance": 0.0
+        })
+
+    return tuition_chunks
+
+
 def rerank_chunks(chunks, question):
     question_words = set(question.lower().split())
 
@@ -139,20 +204,17 @@ def get_superseded_clauses(chunks):
 
         replacements = chunk["replaces"].lower()
 
-        # Identify clauses explicitly replaced by a circular.
         clause_numbers = re.findall(
             r"\bclauses?\s+(\d+(?:\.\d+)+)",
             replacements
         )
 
         for clause in clause_numbers:
-            # Clause 3.5 is only partially replaced.
             if f"first sentence of clause {clause}" in replacements:
                 continue
 
             superseded.add(clause)
 
-        # Identify additional clauses in lists such as 7.2 and 7.3.
         additional = re.findall(
             r"\band\s+(\d+(?:\.\d+)+)",
             replacements
@@ -168,17 +230,18 @@ def filter_superseded_chunks(chunks):
     filtered_chunks = []
 
     for chunk in chunks:
-        is_old_regulation = chunk["document_type"] == "regulation"
+        is_old_regulation = (
+            chunk["document_type"] == "regulation"
+        )
+
         clause = chunk["clause"]
 
         if is_old_regulation and clause in superseded:
             continue
 
-        # Clause 3.5 is only partially replaced.
         if is_old_regulation and clause == "3.5":
             text = chunk["text"]
 
-            # Remove the outdated first sentence.
             text = re.sub(
                 r"A student whose attendance in a course is below 65%, or who is not granted condonation, is detained in that course\.\s*",
                 "",
@@ -198,17 +261,39 @@ def retrieve(question, top_k=3):
 
     embedding = create_query_embedding(model, question)
 
-    results = retrieve_chunks(collection, embedding, top_k)
+    results = retrieve_chunks(
+        collection,
+        embedding,
+        top_k
+    )
 
     retrieved_chunks = format_results(results)
 
+    # Retrieve exact clause chunks when requested.
     exact_chunks = retrieve_exact_clause(
-        collection, question
+        collection,
+        question
     )
 
-    retrieved_chunks = exact_chunks + retrieved_chunks
+    retrieved_chunks.extend(exact_chunks)
 
-    # Remove duplicate chunks
+    # Retrieve tuition details for tuition refund questions.
+    question_lower = question.lower()
+
+    if (
+        "tuition" in question_lower
+        and any(
+            keyword in question_lower
+            for keyword in ["refund", "withdraw", "get back"]
+        )
+    ):
+        tuition_chunks = retrieve_tuition_fee_chunk(
+            collection
+        )
+
+        retrieved_chunks.extend(tuition_chunks)
+
+    # Remove duplicate chunks.
     unique_chunks = {}
 
     for chunk in retrieved_chunks:
@@ -218,14 +303,18 @@ def retrieve(question, top_k=3):
             chunk["clause"],
             chunk["text"]
         )
+
         unique_chunks[key] = chunk
 
     retrieved_chunks = list(unique_chunks.values())
 
+    # Rerank retrieved chunks.
     retrieved_chunks = rerank_chunks(
-        retrieved_chunks, question
+        retrieved_chunks,
+        question
     )
 
+    # Remove outdated regulatory clauses.
     retrieved_chunks = filter_superseded_chunks(
         retrieved_chunks
     )
@@ -235,7 +324,10 @@ def retrieve(question, top_k=3):
 
 if __name__ == "__main__":
 
-    question = "What does clause 4.3 of the regulations say?"
+    question = (
+        "If I withdraw from the institute in the third week "
+        "of classes, how much of my tuition fee do I get back?"
+    )
 
     results = retrieve(question, top_k=5)
 

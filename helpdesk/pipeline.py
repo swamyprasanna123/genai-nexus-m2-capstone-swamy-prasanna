@@ -64,6 +64,10 @@ Rules:
    and the documents cannot establish that outcome,
    begin your answer with "I DON'T KNOW:".
    You may still explain the relevant general policy.
+8. When a question asks for a monetary amount or percentage,
+   calculate the exact amount using the retrieved document
+   values whenever possible. Include both the percentage
+   and the calculated amount in the answer.
 
 Document Context:
 {context}
@@ -120,7 +124,7 @@ Student Question:
             sources.append(source)
 
     return {
-        "answer": answer,
-        "sources": [] if dont_know else sources,
-        "dont_know": dont_know
-    }
+    "answer": answer,
+    "sources": sources,
+    "dont_know": dont_know
+}
